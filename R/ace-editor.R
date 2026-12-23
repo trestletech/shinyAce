@@ -176,27 +176,7 @@ aceEditor <- function(
   payloadLst <- Filter(f = function(y) !is.empty(y), x = payloadLst)
   payload <- jsonlite::toJSON(payloadLst, null = "null", auto_unbox = TRUE)
 
-  # assign code-jump js file to source, if any
-  if (is.empty(code_hotkeys)) {
-    cfile <- NULL
-  } else {
-    cfile <- paste0("shinyAce/code/code-jump-", code_hotkeys[[1]], ".js")
-  }
-
-  tagList(
-    singleton(tags$head(
-      initResourcePaths(),
-      tags$script(src = "shinyAce/ace/ace.js"),
-      tags$script(src = "shinyAce/ace/ext-language_tools.js"),
-      tags$script(src = "shinyAce/ace/ext-searchbox.js"),
-      tags$script(src = "shinyAce/shinyAce.js"),
-      tags$script(src = cfile),
-      tags$link(
-        rel = "stylesheet",
-        type = "text/css",
-        href = "shinyAce/shinyAce.css"
-      )
-    )),
+  ui <- tagList(
     pre(
       id = outputId,
       class = "shiny-ace",
@@ -205,4 +185,6 @@ aceEditor <- function(
     ),
     tags$script(type = "application/json", `data-for` = escapedId, HTML(payload))
   )
+
+  addShinyAceDependencies(ui, code_hotkeys = code_hotkeys)
 }
